@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>物流调度管理系统 · 连接设置</title>
+  <link rel="stylesheet" href="wizard.css">
+</head>
+<body class="shell-page">
+  <main class="shell-wrap">
+    <section class="shell-card">
+      <header class="shell-head">
+        <div class="brand-row">
+          <img class="brand-logo" src="build/icon.png" alt="">
+          <div>
+            <div class="brand-eyebrow">LOGISTICS DISPATCH</div>
+            <h1 id="wizard-title">欢迎使用物流调度管理系统</h1>
+            <p id="wizard-subtitle">先选择这台电脑在团队中的使用方式</p>
+          </div>
+        </div>
+        <span class="version-pill" id="wizard-version">v1.0.1-rc.2</span>
+      </header>
+
+      <div class="mode-grid" role="radiogroup" aria-label="使用方式">
+        <button type="button" class="mode-card" id="mode-host" data-mode="host" role="radio">
+          <span class="mode-icon">
+            <svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="34" height="24" rx="5"/><path d="M15 40h18M24 32v8M16 18h16M16 24h10"/></svg>
+          </span>
+          <span class="mode-kicker">推荐 · 调度中心主机 / 总经理电脑</span>
+          <strong>这台电脑作为主机</strong>
+          <span class="mode-desc">数据库、备份和操作日志集中保存在这台电脑。局域网内的其他调度电脑连接这里，共用同一份实时数据。</span>
+          <span class="mode-choose">选择此模式</span>
+        </button>
+        <button type="button" class="mode-card" id="mode-client" data-mode="client" role="radio">
+          <span class="mode-icon">
+            <svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="32" height="23" rx="5"/><path d="M17 40h14M24 32v8"/><circle cx="13" cy="16" r="1.4" fill="currentColor"/><circle cx="18" cy="16" r="1.4" fill="currentColor"/><path d="M27 31V18m0 0l-5 5m5-5l5 5"/></svg>
+          </span>
+          <span class="mode-kicker">推荐 · 调度业务员 / 其他办公电脑</span>
+          <strong>连接到机构主机</strong>
+          <span class="mode-desc">不在这台电脑保存业务数据。填写总经理提供的主机地址，即可与主机实时同步订单、车辆和物流信息。</span>
+          <span class="mode-choose">选择此模式</span>
+        </button>
+      </div>
+
+      <section class="setting-panel hidden" id="host-panel">
+        <div class="panel-heading"><span class="step-dot">1</span><div><strong>主机设置</strong><small>这台电脑将成为团队唯一的数据主机</small></div></div>
+        <div class="field-grid">
+          <label class="field-label" for="host-port">主机服务端口</label>
+          <input class="shell-input short" id="host-port" type="number" min="1024" max="65535" step="1" value="8765" inputmode="numeric">
+          <div class="field-help">推荐保持 <b>8765</b>。若被其他软件占用，系统启动时会自动改用相邻的空闲端口。</div>
+        </div>
+        <label class="check-row"><input id="host-autostart" type="checkbox" checked><span><b>开机自动启动主机</b><small>登录 Windows 后自动在后台运行，尽量不打断日常工作；可在托盘菜单中关闭。</small></span></label>
+        <div class="info-strip">
+          <span class="info-icon">i</span>
+          <div><b>局域网使用提示</b><p>首次启动时 Windows 防火墙可能询问是否允许访问网络，请允许“专用网络”。创建首位调度总经理后，在托盘右键“主机信息与局域网地址”即可查看供其他电脑填写的地址。</p></div>
+        </div>
+      </section>
+
+      <section class="setting-panel hidden" id="client-panel">
+        <div class="panel-heading"><span class="step-dot">2</span><div><strong>连接机构主机</strong><small>请输入运行主机的那台电脑的局域网地址</small></div></div>
+        <div class="field-grid">
+          <label class="field-label" for="client-url">主机地址</label>
+          <div class="url-row">
+            <input class="shell-input" id="client-url" type="text" placeholder="例如：192.168.1.10:8765" autocomplete="off" spellcheck="false">
+            <button class="btn btn-soft" id="test-btn" type="button">测试连接</button>
+          </div>
+          <div class="field-help">可只填写 IP 和端口，例如 <code>192.168.1.10:8765</code>。本机需要与主机处于同一局域网，且主机已开机并运行本系统。</div>
+          <div class="test-status" id="test-status" role="status"></div>
+        </div>
+      </section>
+
+      <div class="form-error hidden" id="wizard-error" role="alert"></div>
+
+      <footer class="shell-footer">
+        <button class="btn btn-ghost hidden" id="cancel-btn" type="button">取消</button>
+        <span class="footer-hint" id="footer-hint">设置保存在本机；业务数据位置由“主机 / 客户端”模式决定。</span>
+        <button class="btn btn-primary" id="save-btn" type="button">保存并进入系统 <span aria-hidden="true">→</span></button>
+      </footer>
+    </section>
+    <p class="shell-copyright">物流调度管理系统 · 主机集中数据 · 局域网协同 · Windows 桌面版</p>
+  </main>
+  <script src="wizard.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+  "name": "logistics-dispatch-desktop",
+  "productName": "物流调度管理系统",
+  "version": "1.0.1-rc.2",
+  "description": "物流调度管理系统 Windows 桌面版（主机 / 局域网客户端）",
+  "main": "main.js",
+  "private": true,
+  "author": "Logistics Dispatch",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "start:compat": "electron --no-sandbox .",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.logisticsdispatch.desktop",
+    "productName": "物流调度管理系统",
+    "copyright": "物流调度管理系统",
+    "electronDist": "node_modules/electron/dist",
+    "npmRebuild": false,
+    "asar": true,
+    "compression": "normal",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "loading.html",
+      "loading.js",
+      "wizard.html",
+      "wizard.css",
+      "wizard.js",
+      "offline.html",
+      "offline.css",
+      "offline.js",
+      "build/icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      { "from": "../database.py", "to": "server/database.py" },
+      { "from": "../demo_seed.py", "to": "server/demo_seed.py" },
+      { "from": "../server.py", "to": "server/server.py" },
+      { "from": "../services.py", "to": "server/services.py" },
+      { "from": "../static", "to": "server/static" },
+      { "from": "runtime/python", "to": "runtime/python" },
+      { "from": "build/icon.ico", "to": "icon.ico" },
+      { "from": "build/icon.png", "to": "icon.png" }
+    ],
+    "extraFiles": [
+      { "from": "portable/Launch.ps1", "to": "Launch.ps1" },
+      { "from": "portable/ManageAutoStart.ps1", "to": "ManageAutoStart.ps1" }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "物流调度管理系统-安装程序-${version}.${ext}"
+    },
+    "nsis": {
+      "include": "build/installer.nsh",
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "物流调度管理系统",
+      "uninstallDisplayName": "物流调度管理系统",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "installerLanguages": ["zh_CN"]
+    }
+  }
+}

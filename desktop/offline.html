@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>物流调度管理系统 · 连接提示</title>
+  <link rel="stylesheet" href="wizard.css">
+  <link rel="stylesheet" href="offline.css">
+</head>
+<body class="shell-page offline-page">
+  <main class="offline-card">
+    <div class="offline-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 23a32 32 0 0 1 44 0M19 33a20 20 0 0 1 26 0M27 43a8 8 0 0 1 10 0"/><circle cx="32" cy="53" r="3" fill="currentColor" stroke="none"/><path d="M12 12l40 40" stroke="#dc3d43"/></svg>
+    </div>
+    <div class="brand-eyebrow">LOGISTICS DISPATCH · 连接提示</div>
+    <h1 id="offline-title">暂时无法连接服务</h1>
+    <p class="offline-lead" id="offline-message">请检查主机是否已启动、两台电脑是否处于同一局域网，然后重试。</p>
+    <details class="offline-details">
+      <summary>查看技术详情与保存位置</summary>
+      <pre id="offline-detail">正在读取状态…</pre>
+    </details>
+    <div class="offline-actions">
+      <button class="btn btn-primary" id="retry-btn" type="button">重新连接</button>
+      <button class="btn btn-soft" id="settings-btn" type="button">连接设置</button>
+      <button class="btn btn-ghost" id="logs-btn" type="button">打开日志目录</button>
+      <button class="btn btn-ghost" id="quit-btn" type="button">退出系统</button>
+    </div>
+    <p class="offline-foot">若这台电脑是主机：请确认磁盘空间充足，并查看日志目录中的 <code>server.log</code>。<br>若这台电脑是客户端：请联系主机管理员确认局域网地址和防火墙设置。</p>
+  </main>
+  <script src="offline.js"></script>
+</body>
+</html>
